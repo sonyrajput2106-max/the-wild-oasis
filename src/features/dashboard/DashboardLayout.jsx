@@ -3,7 +3,8 @@ import { useRecentBookings } from "./useRecentBookings";
 import Spinner from "../../ui/Spinner";
 import { useRecentStays } from "./useRecentStays";
 import Stats from "./Stats";
-import { useCabins } from "../cabins/useCabins";
+import { useCabin } from "../cabins/useCabin";
+import SalesChart from "./SalesChart";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -20,7 +21,7 @@ function DashboardLayout() {
     isLoading: isLoading2,
     numDays,
   } = useRecentStays();
-  const { cabins, isLoading: isLoading3 } = useCabins();
+  const { cabins, isLoading: isLoading3 } = useCabin();
 
   if (isLoading1 || isLoading2 || isLoading3) return <Spinner />;
 
@@ -30,11 +31,11 @@ function DashboardLayout() {
         bookings={bookings}
         confirmedStays={confirmedStays}
         numDays={numDays}
-        cabinCount={cabins.lenght}
+        cabinCount={cabins.length}
       />
       <div>Today's activity</div>
       <div>Chart stay durations</div>
-      <div>Chart sales</div>
+      <SalesChart bookings={bookings} numDays={numDays} />
     </StyledDashboardLayout>
   );
 }
