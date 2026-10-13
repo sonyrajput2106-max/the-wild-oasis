@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
 import Checkbox from "../../ui/Checkbox";
 import { formatCurrency } from "../../utils/helpers";
 import { useCheckin } from "./useCheckin";
+import Empty from "../../ui/Empty";
 import { useSettings } from "../settings/useSettings";
 
 const Box = styled.div`
@@ -35,7 +36,9 @@ function CheckinBooking() {
   const moveBack = useMoveBack();
   const { checkin, isCheckingIn } = useCheckin();
 
-  if ((isLoading, isLoadingSettings)) return <Spinner />;
+  if (isLoading || isLoadingSettings) return <Spinner />;
+  if (!booking) return <Empty resourceName="booking" />;
+
 
   const {
     id: bookingId,

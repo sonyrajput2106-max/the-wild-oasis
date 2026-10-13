@@ -119,7 +119,7 @@ function BookingRow({
             {status === "checked-in" && (
               <Menus.Button
                 icon={<HiArrowUpOnSquare />}
-                onClick={() => checkout(bookingId)}
+                onClick={() => checkout({ bookingId })}
                 disabled={isCheckingOut}
               >
                 Check out
