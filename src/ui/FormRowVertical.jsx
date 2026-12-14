@@ -1,3 +1,4 @@
+import { Children, isValidElement } from "react";
 import styled from "styled-components";
 
 const StyledFormRow = styled.div`
@@ -17,9 +18,14 @@ const Error = styled.span`
 `;
 
 function FormRowVertical({ label, error, children }) {
+  // A row can have more than one child (for example an input and an error
+  // message), so take the id from the first real element.
+  const firstChild = Children.toArray(children).find(isValidElement);
+  const htmlFor = firstChild?.props?.id;
+
   return (
     <StyledFormRow>
-      {label && <Label htmlFor={children.props.id}>{label}</Label>}
+      {label && <Label htmlFor={htmlFor}>{label}</Label>}
       {children}
       {error && <Error>{error}</Error>}
     </StyledFormRow>

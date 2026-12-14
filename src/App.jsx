@@ -16,6 +16,8 @@ import AppLayout from "./ui/AppLayout";
 import Booking from "./pages/Booking";
 import Checkin from "./pages/Checkin";
 import ProtectedRoute from "./ui/ProtectedRoute";
+import PublicBooking from "./pages/PublicBooking";
+import ShareLinks from "./pages/ShareLinks";
 import { DarkModeProvider } from "./context/DarkModeContext";
 
 const queryClient = new QueryClient({
@@ -48,12 +50,14 @@ function App() {
               <Route path="bookings/:bookingId" element={<Booking />} />
               <Route path="checkin/:bookingId" element={<Checkin />} />
               <Route path="cabins" element={<Cabins />} />
+              <Route path="share-links" element={<ShareLinks />} />
               <Route path="users" element={<Users />} />
               <Route path="settings" element={<Settings />} />
               <Route path="account" element={<Account />} />
             </Route>
 
             <Route path="login" element={<Login />} />
+            <Route path="book/:token" element={<PublicBooking />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </BrowserRouter>

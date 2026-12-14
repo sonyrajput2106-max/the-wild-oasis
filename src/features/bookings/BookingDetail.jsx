@@ -18,6 +18,8 @@ import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import { useDeleteBooking } from "./useDeleteBooking";
 import Empty from "../../ui/Empty";
+import { useCreateBookingLink } from "./useCreateBookingLink";
+import toast from "react-hot-toast";
 
 const HeadingGroup = styled.div`
   display: flex;
@@ -29,6 +31,7 @@ function BookingDetail() {
   const { booking, isLoading } = useBooking();
   const { checkout, isCheckingOut } = useCheckout();
   const { deleteBooking, isDeleting } = useDeleteBooking();
+  const { createLink, isCreatingLink } = useCreateBookingLink();
 
   const moveBack = useMoveBack();
   const navigate = useNavigate();
@@ -37,6 +40,23 @@ function BookingDetail() {
   if (!booking) return <Empty resourceName={booking} />;
 
   const { status, id: bookingId } = booking;
+  const cabinId = booking.cabins?.id;
+
+  function handleCreateLink() {
+    if (!cabinId) return;
+
+    createLink(
+      { cabinId },
+      {
+        onSuccess: (link) => {
+          const url = `${window.location.origin}/book/${link.token}`;
+          if (navigator.clipboard?.writeText)
+            navigator.clipboard.writeText(url).catch(() => {});
+          toast.success(`Booking link: ${url}`, { duration: 8000 });
+        },
+      },
+    );
+  }
 
   const statusToTagName = {
     unconfirmed: "blue",
@@ -91,6 +111,14 @@ function BookingDetail() {
             />
           </Modal.Window>
         </Modal>
+
+        <Button
+          variation="secondary"
+          onClick={handleCreateLink}
+          disabled={isCreatingLink}
+        >
+          Share booking link
+        </Button>
 
         <Button variation="secondary" onClick={moveBack}>
           Back

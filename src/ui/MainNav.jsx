@@ -5,6 +5,7 @@ import {
   HiOutlineCog6Tooth,
   HiOutlineHome,
   HiOutlineHomeModern,
+  HiOutlineLink,
   HiOutlineUsers,
 } from "react-icons/hi2";
 
@@ -73,6 +74,12 @@ function MainNav() {
           <StyledNavLink to="/cabins">
             <HiOutlineHomeModern />
             <span>Cabins</span>
+          </StyledNavLink>
+        </li>
+        <li>
+          <StyledNavLink to="/share-links">
+            <HiOutlineLink />
+            <span>Share link</span>
           </StyledNavLink>
         </li>
         <li>
